@@ -1,0 +1,1538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Human Reliance Experiment</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink:#f6dce9;
+  --purple:#e6dcf7;
+  --blue:#dceafa;
+  --dark:#373247;
+  --muted:#777184;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  line-height:1.7;
+  background:
+    radial-gradient(ellipse at 5% 10%,#f8dce9,transparent 38%),
+    radial-gradient(ellipse at 95% 25%,#dceafa,transparent 42%),
+    radial-gradient(ellipse at 50% 70%,#e9def8,transparent 45%),
+    linear-gradient(135deg,#fff9fc,#f6f3ff,#f2f8ff);
+  background-attachment:fixed;
+}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+  line-height:1.2;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:17px 5%;
+  background:#ffffffdf;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid white;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-weight:bold;
+  font-size:18px;
+}
+
+.navlinks {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.navlinks a {
+  text-decoration:none;
+  color:var(--dark);
+  font-size:11px;
+  font-weight:600;
+}
+
+.navlinks a:hover {color:#a17bc4;}
+
+.hero {
+  min-height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:90px 20px;
+}
+
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:3px;
+  color:#987bb6;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-size:clamp(45px,8vw,85px);
+  max-width:950px;
+  margin-bottom:25px;
+}
+
+.gradient {
+  background:linear-gradient(90deg,#d88eae,#a68bd5,#83a9d8);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  max-width:680px;
+  color:var(--muted);
+  font-size:17px;
+  margin-bottom:30px;
+}
+
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:30px;
+  padding:13px 26px;
+  background:linear-gradient(100deg,#f3d5e5,#ded3f2,#d3e6f7);
+  color:var(--dark);
+  font-family:inherit;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px #b9a8d655;
+}
+
+section {
+  padding:85px 8%;
+  scroll-margin-top:85px;
+}
+
+.heading {
+  text-align:center;
+  max-width:750px;
+  margin:0 auto 45px;
+}
+
+.heading h2 {
+  font-size:clamp(32px,5vw,48px);
+  margin-bottom:15px;
+}
+
+.heading p {color:var(--muted);}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+
+.card {
+  background:#ffffffc9;
+  border:1px solid white;
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 10px 35px #8876a012;
+  transition:.25s;
+}
+
+.card:hover {transform:translateY(-5px);}
+
+.card h3 {
+  font-size:23px;
+  margin:12px 0;
+}
+
+.card p {
+  font-size:14px;
+  color:var(--muted);
+}
+
+.icon {font-size:33px;}
+
+.timeline {
+  max-width:850px;
+  margin:auto;
+  border-left:2px solid #d5c5e9;
+  padding-left:28px;
+}
+
+.event {
+  position:relative;
+  margin-bottom:35px;
+}
+
+.event:before {
+  content:'';
+  position:absolute;
+  left:-36px;
+  top:8px;
+  width:14px;
+  height:14px;
+  background:#c9addf;
+  border-radius:50%;
+}
+
+.year {
+  color:#a17fbd;
+  font-weight:700;
+  font-size:13px;
+}
+
+.event h3 {
+  font-size:22px;
+  margin:5px 0;
+}
+
+.event p {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.gps-box {
+  max-width:850px;
+  margin:45px auto;
+  padding:32px;
+  border-radius:25px;
+  background:linear-gradient(120deg,#f9e5ef,#e9e0f8,#e1edfa);
+  border:1px solid white;
+}
+
+.comparison {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.comparison > div {
+  padding:28px;
+  border-radius:22px;
+  background:#ffffffbb;
+}
+
+.comparison h3 {
+  font-size:24px;
+  margin-bottom:12px;
+}
+
+.comparison p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.art-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.art-card {
+  background:#ffffffc9;
+  border:1px solid white;
+  border-radius:25px;
+  padding:25px;
+  overflow:hidden;
+}
+
+.art-card h3 {
+  font-size:25px;
+  margin:15px 0 8px;
+}
+
+.art-card p {
+  font-size:14px;
+  color:var(--muted);
+}
+
+.artwork {
+  width:100%;
+  display:block;
+  border-radius:18px;
+}
+
+.art-caption {
+  font-size:11px!important;
+  margin-top:10px;
+  color:#93879e!important;
+}
+
+.options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.option {
+  border:1px solid #d8c9e9;
+  background:white;
+  border-radius:25px;
+  padding:11px 16px;
+  font-family:inherit;
+  color:var(--dark);
+  cursor:pointer;
+  font-size:13px;
+  transition:.2s;
+}
+
+.option:hover {background:#f0e7f8;}
+
+.option.selected {
+  background:linear-gradient(100deg,#f5dce9,#e6dcf7,#dceafa);
+  border-color:#ae91cb;
+  font-weight:700;
+}
+
+.feedback {
+  display:none;
+  margin-top:18px;
+  padding:16px;
+  border-radius:14px;
+  background:#f3effb;
+  color:#5b4c71;
+  font-size:14px;
+}
+
+.question {
+  max-width:800px;
+  margin:0 auto 22px;
+  padding:28px;
+  border-radius:22px;
+  background:#ffffffd9;
+  box-shadow:0 8px 30px #8c78a012;
+}
+
+.question h3 {
+  font-size:21px;
+  margin-bottom:10px;
+}
+
+.question p {
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+
+#result {
+  display:none;
+  max-width:800px;
+  margin:25px auto;
+  padding:32px;
+  border-radius:24px;
+  background:linear-gradient(120deg,#f7dfea,#e8e0f7,#dceafa);
+  text-align:center;
+}
+
+#result h3 {
+  font-size:28px;
+  margin-bottom:12px;
+}
+
+#result p {color:#625a71;}
+
+.reflection {
+  text-align:center;
+  background:linear-gradient(120deg,#f7dfea,#e8e0f7,#dceafa);
+  padding:75px 25px;
+  border-radius:30px;
+  margin:30px 6%;
+}
+
+.reflection h2 {
+  font-size:clamp(30px,5vw,45px);
+  margin-bottom:20px;
+}
+
+.reflection p {
+  max-width:650px;
+  margin:0 auto 20px;
+  color:#625a71;
+}
+
+textarea {
+  display:block;
+  width:100%;
+  max-width:650px;
+  min-height:130px;
+  margin:20px auto;
+  padding:17px;
+  border:1px solid #d9c9e9;
+  border-radius:16px;
+  font:14px 'DM Sans';
+  resize:vertical;
+  background:#ffffffd9;
+  color:var(--dark);
+}
+
+.sources {
+  max-width:900px;
+  margin:auto;
+}
+
+.source-item {
+  background:#ffffffc9;
+  border:1px solid white;
+  padding:22px;
+  border-radius:17px;
+  margin-bottom:15px;
+}
+
+.source-item h3 {
+  font-size:19px;
+  margin-bottom:7px;
+}
+
+.source-item p {
+  color:#777184;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.source-item a {
+  color:#9475b9;
+  font-weight:700;
+  font-size:13px;
+  text-decoration:none;
+}
+
+.source-item a:hover {text-decoration:underline;}
+
+footer {
+  padding:40px 20px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+@media(max-width:700px) {
+  nav {flex-direction:column;}
+  .navlinks {justify-content:center;gap:10px;}
+  .art-grid,.comparison {grid-template-columns:1fr;}
+  section {padding:65px 6%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="logo">The Human Reliance Experiment</div>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#enlightenment">Kant</a>
+    <a href="#history">History</a>
+    <a href="#ai">Behind AI</a>
+    <a href="#art">Creativity</a>
+    <a href="#test">Experiment</a>
+    <a href="#containment">Suleyman</a>
+    <a href="#future">Future</a>
+    <a href="#reflection">Reflect</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<!-- INTRODUCTION -->
+
+<header class="hero">
+  <div class="eyebrow">Psychology · Science · Technology</div>
+  <h1>Are We Thinking for <span class="gradient">Ourselves?</span></h1>
+  <p>
+    Humans have always created tools to make life easier.
+    But as artificial intelligence becomes part of our everyday
+    routines, where do we draw the line between receiving help
+    and becoming dependent?
+  </p>
+  <a href="#about" class="btn">Begin the experiment ↓</a>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="heading">
+    <div class="eyebrow">01 · The Big Question</div>
+    <h2>When Does Help Become Dependence?</h2>
+    <p>
+      Technology has changed the way humans think, learn,
+      communicate, and solve problems. AI introduces a new
+      kind of assistance: one that can generate answers,
+      explain concepts, create ideas, and even complete tasks
+      for us.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Human Thinking</h3>
+      <p>
+        Our ability to reason, question, remember, learn,
+        and develop our own understanding through experience.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Getting Help</h3>
+      <p>
+        Using outside resources to gain information,
+        explore new perspectives, and make tasks easier.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>AI Dependence</h3>
+      <p>
+        Relying on artificial intelligence so frequently
+        that we may begin to avoid independent thought or effort.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- KANT -->
+
+<section id="enlightenment">
+  <div class="heading">
+    <div class="eyebrow">02 · A Philosophical Perspective</div>
+    <h2>Dare to Think for Yourself</h2>
+    <p>
+      In 1784, philosopher Immanuel Kant explored what it means
+      to think independently. His essay, An Answer to the
+      Question: What Is Enlightenment?, emphasizes the courage
+      to use one's own understanding instead of relying on
+      others to guide one's thinking.
+    </p>
+  </div>
+
+  <div class="card" style="max-width:850px;margin:auto">
+    <h3>What does this have to do with AI?</h3>
+    <p>
+      Kant's argument raises an interesting question in the
+      age of artificial intelligence: if we constantly turn
+      to AI for answers, explanations, and decisions, are we
+      still practicing our ability to think independently?
+    </p>
+    <p style="margin-top:15px">
+      Using AI does not automatically mean giving up
+      independent thought. However, accepting its answers
+      without questioning them creates a tension with
+      Kant's emphasis on intellectual independence.
+    </p>
+    <p style="margin-top:18px;color:#987bb6">
+      <strong>Connection:</strong> Technology should help us
+      expand our understanding, not become a replacement
+      for developing it ourselves.
+    </p>
+  </div>
+</section>
+
+<!-- HISTORICAL TIMELINE -->
+
+<section id="history">
+  <div class="heading">
+    <div class="eyebrow">03 · A History of Reliance</div>
+    <h2>Humans Have Always Looked for Help</h2>
+    <p>
+      AI is not the first technology to change how we approach
+      everyday tasks. Throughout history, humans have developed
+      tools that allow us to store knowledge, solve problems,
+      and reduce the effort required to complete activities.
+    </p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="event">
+      <div class="year">ANCIENT CIVILIZATIONS</div>
+      <h3>Writing and Recorded Knowledge</h3>
+      <p>
+        Writing allowed people to preserve information outside
+        their own memories. Knowledge could be recorded,
+        shared, and passed between generations.
+      </p>
+      <p><strong>What changed?</strong> How humans stored and remembered information.</p>
+    </div>
+
+    <div class="event">
+      <div class="year">MEDIEVAL PERIOD</div>
+      <h3>Mechanical Clocks</h3>
+      <p>
+        Mechanical clocks helped organize daily routines.
+        Bells and clock-based schedules increasingly influenced
+        how people organized work and everyday activities.
+      </p>
+      <p><strong>What changed?</strong> How humans organized and measured time.</p>
+    </div>
+
+    <div class="event">
+      <div class="year">15TH CENTURY</div>
+      <h3>The Printing Press</h3>
+      <p>
+        The printing press made written information easier
+        to reproduce and distribute, transforming access
+        to knowledge and education.
+      </p>
+      <p><strong>What changed?</strong> How humans accessed and shared knowledge.</p>
+    </div>
+
+    <div class="event">
+      <div class="year">20TH CENTURY</div>
+      <h3>Calculators and Computers</h3>
+      <p>
+        Calculators and computers increasingly assisted
+        humans with calculations, information processing,
+        and tasks that previously required more manual effort.
+      </p>
+      <p><strong>What changed?</strong> How humans approached problem-solving.</p>
+    </div>
+
+    <div class="event">
+      <div class="year">1950</div>
+      <h3>Alan Turing and Machine Intelligence</h3>
+      <p>
+        Alan Turing published work exploring whether machines
+        could demonstrate intelligent behavior, helping shape
+        early discussions about artificial intelligence.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="year">1956</div>
+      <h3>The Birth of Artificial Intelligence</h3>
+      <p>
+        Researchers gathered at Dartmouth College for a
+        workshop that helped establish artificial intelligence
+        as a formal field of research.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="year">1980s–1990s</div>
+      <h3>Expert Systems and Neural Networks</h3>
+      <p>
+        Researchers developed systems designed to perform
+        specialized tasks using stored knowledge and explored
+        neural networks that could learn patterns.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="year">1990s–2000s</div>
+      <h3>The Internet and Search Engines</h3>
+      <p>
+        Finding information became faster and more convenient.
+        Instead of searching through physical books,
+        people could access information through a few clicks.
+      </p>
+      <p><strong>What changed?</strong> How humans searched for information.</p>
+    </div>
+
+    <div class="event">
+      <div class="year">2000s–TODAY</div>
+      <h3>GPS and Digital Navigation</h3>
+      <p>
+        Navigation applications transformed how people travel.
+        Rather than studying maps, memorizing directions,
+        or examining alternative routes, people can simply
+        follow turn-by-turn instructions.
+      </p>
+      <p>
+        Sometimes we accept the route labeled "fastest" or
+        "best" without questioning why it was recommended
+        or considering other possibilities.
+      </p>
+      <p><strong>What changed?</strong> How humans navigate, recognize surroundings, and make everyday decisions.</p>
+    </div>
+
+    <div class="event">
+      <div class="year">2010s</div>
+      <h3>Deep Learning Advances</h3>
+      <p>
+        Improvements in computing power, data availability,
+        and neural networks contributed to major advances
+        in image recognition, language processing, and AI.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="year">2010s–TODAY</div>
+      <h3>Smartphones and Recommendation Algorithms</h3>
+      <p>
+        Smartphones brought communication, entertainment,
+        navigation, and information into one device.
+        Recommendation algorithms began influencing what
+        people watch, listen to, read, and discover.
+      </p>
+      <p><strong>What changed?</strong> How humans interact with their surroundings and encounter information.</p>
+    </div>
+
+    <div class="event">
+      <div class="year">2020s–TODAY</div>
+      <h3>Generative Artificial Intelligence</h3>
+      <p>
+        AI moved beyond providing access to information.
+        It can now generate explanations, write content,
+        create artwork, summarize information, and suggest
+        solutions to problems.
+      </p>
+      <p>
+        Instead of simply telling us where to go or where
+        to find an answer, AI can increasingly provide
+        the answer itself.
+      </p>
+      <p><strong>What changed?</strong> How humans approach thinking, creativity, learning, and decision-making.</p>
+    </div>
+
+  </div>
+
+  <!-- GPS INTERACTIVE EXAMPLE -->
+
+  <div class="gps-box">
+    <div class="eyebrow">A Familiar Example of Dependence</div>
+    <h3 style="font-size:28px">Would You Still Know Where to Go Without GPS?</h3>
+
+    <p style="margin:15px 0;color:#716b80">
+      Imagine driving somewhere unfamiliar. Your GPS recommends
+      a route and tells you exactly where to turn. You follow
+      its instructions without looking at the map or considering
+      another route.
+    </p>
+
+    <p style="margin-bottom:18px;color:#716b80">
+      Now imagine your GPS suddenly becomes unavailable.
+      Would you remember the route, recognize landmarks,
+      or know how to find another way?
+    </p>
+
+    <div class="options">
+      <button class="option" onclick="gpsAnswer(this,0)">
+        I could navigate independently.
+      </button>
+      <button class="option" onclick="gpsAnswer(this,1)">
+        I would probably need some help.
+      </button>
+      <button class="option" onclick="gpsAnswer(this,2)">
+        I would struggle to find my way.
+      </button>
+    </div>
+
+    <div id="gpsFeedback" class="feedback"></div>
+
+    <p style="font-size:12px;margin-top:20px;color:#93879e">
+      Research connection: Dahmani and Bohbot (2020),
+      examining habitual GPS use and spatial memory.
+    </p>
+  </div>
+
+  <div class="heading" style="margin-top:45px">
+    <h3 style="font-size:25px">But is AI different?</h3>
+    <p>
+      Previous tools often helped us complete a task.
+      Generative AI can also perform parts of the thinking,
+      writing, and creative process itself. This raises a new
+      question: are we using technology to support our abilities,
+      or allowing it to replace our own thinking?
+    </p>
+  </div>
+</section>
+
+<!-- BEHIND AI -->
+
+<section id="ai">
+  <div class="heading">
+    <div class="eyebrow">04 · Behind the Technology</div>
+    <h2>What Is Actually Happening Behind AI?</h2>
+    <p>
+      Understanding AI is important when considering how much
+      responsibility we should give it. Artificial intelligence
+      does not think in exactly the same way humans do.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Data</h3>
+      <p>
+        AI models are trained using data that helps them
+        learn patterns and relationships.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚙️</div>
+      <h3>Processing</h3>
+      <p>
+        Machine learning models use mathematical methods
+        to identify patterns and generate outputs.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💬</div>
+      <h3>Responses</h3>
+      <p>
+        Language models generate responses based on learned
+        patterns and the context of a request.
+      </p>
+    </div>
+  </div>
+
+  <div class="comparison" style="margin-top:30px">
+    <div style="background:#f9e8f0">
+      <h3>Human Brain</h3>
+      <p>
+        The brain uses biological neural networks.
+        Human thinking is influenced by personal experience,
+        memory, emotions, learning, and interactions with others.
+      </p>
+    </div>
+
+    <div style="background:#e9e5f8">
+      <h3>Artificial Intelligence</h3>
+      <p>
+        AI uses computational systems and learned patterns
+        to produce outputs. Generating convincing language
+        does not by itself demonstrate human-like understanding
+        or subjective experience.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- HUMAN VS AI ARTWORK -->
+
+<section id="art">
+  <div class="heading">
+    <div class="eyebrow">05 · Creativity</div>
+    <h2>Can a Machine Be Creative?</h2>
+    <p>
+      AI can generate images, music, and writing.
+      But does producing something creative mean experiencing
+      creativity? Compare these two conceptual illustrations.
+    </p>
+  </div>
+
+  <div class="art-grid">
+
+    <div class="art-card">
+      <svg class="artwork" viewBox="0 0 500 390"
+      xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="humanbg" x2="1" y2="1">
+            <stop stop-color="#f7dce9"/>
+            <stop offset="1" stop-color="#f6edda"/>
+          </linearGradient>
+          <linearGradient id="flower" x2="1" y2="1">
+            <stop stop-color="#cf94bb"/>
+            <stop offset="1" stop-color="#9f8ac9"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="390" fill="url(#humanbg)"/>
+        <circle cx="390" cy="80" r="54" fill="#f5c7a6" opacity=".8"/>
+        <path d="M0 290 Q120 230 230 300 T500 275 V390 H0"
+        fill="#b8c9b5"/>
+        <path d="M90 310 Q110 200 130 110 M130 310 Q200 230 205 155 M300 310 Q275 200 290 135 M400 310 Q375 220 395 160"
+        stroke="#607f70" stroke-width="7" fill="none"
+        stroke-linecap="round"/>
+        <g fill="url(#flower)">
+          <ellipse cx="130" cy="100" rx="19" ry="37"/>
+          <ellipse cx="130" cy="100" rx="19" ry="37" transform="rotate(72 130 100)"/>
+          <ellipse cx="130" cy="100" rx="19" ry="37" transform="rotate(144 130 100)"/>
+          <ellipse cx="130" cy="100" rx="19" ry="37" transform="rotate(216 130 100)"/>
+          <ellipse cx="130" cy="100" rx="19" ry="37" transform="rotate(288 130 100)"/>
+        </g>
+        <circle cx="130" cy="100" r="14" fill="#e8bc77"/>
+        <g fill="#e5a4b9">
+          <circle cx="290" cy="135" r="22"/>
+          <circle cx="270" cy="135" r="17"/>
+          <circle cx="310" cy="135" r="17"/>
+          <circle cx="290" cy="115" r="17"/>
+          <circle cx="290" cy="155" r="17"/>
+        </g>
+        <circle cx="290" cy="135" r="9" fill="#f5d18a"/>
+        <g fill="#ffffff" opacity=".7">
+          <circle cx="355" cy="210" r="5"/>
+          <circle cx="440" cy="145" r="7"/>
+        </g>
+      </svg>
+
+      <h3>Human-Created Art</h3>
+      <p>
+        Human creativity can draw from memories, emotions,
+        imagination, culture, and individual experiences.
+        The process can be just as meaningful as the final artwork.
+      </p>
+      <p class="art-caption">
+        Original conceptual illustration representing human creative expression.
+      </p>
+    </div>
+
+    <div class="art-card">
+      <svg class="artwork" viewBox="0 0 500 390"
+      xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="aibg" x2="1" y2="1">
+            <stop stop-color="#dceafa"/>
+            <stop offset=".5" stop-color="#e9dcf7"/>
+            <stop offset="1" stop-color="#f7dce9"/>
+          </linearGradient>
+          <radialGradient id="orb">
+            <stop stop-color="#ffffff"/>
+            <stop offset=".5" stop-color="#b9a5e1"/>
+            <stop offset="1" stop-color="#789acb"/>
+          </radialGradient>
+        </defs>
+        <rect width="500" height="390" fill="url(#aibg)"/>
+        <circle cx="250" cy="190" r="105" fill="url(#orb)" opacity=".9"/>
+        <circle cx="250" cy="190" r="75" fill="none"
+        stroke="#ffffff" stroke-width="2"/>
+        <circle cx="250" cy="190" r="48" fill="none"
+        stroke="#ffffff" stroke-width="2"/>
+        <g stroke="#ffffff" stroke-width="2" fill="none" opacity=".8">
+          <path d="M250 85 L250 40 L150 40 L150 100"/>
+          <path d="M355 190 L440 190 L440 100"/>
+          <path d="M250 295 L250 350 L370 350"/>
+          <path d="M145 190 L55 190 L55 275"/>
+          <path d="M170 115 L95 65"/>
+          <path d="M330 115 L405 55"/>
+          <path d="M330 265 L410 315"/>
+          <path d="M170 265 L100 325"/>
+        </g>
+        <g fill="#ffffff">
+          <circle cx="150" cy="40" r="8"/>
+          <circle cx="440" cy="100" r="8"/>
+          <circle cx="370" cy="350" r="8"/>
+          <circle cx="55" cy="275" r="8"/>
+          <circle cx="95" cy="65" r="8"/>
+          <circle cx="405" cy="55" r="8"/>
+          <circle cx="410" cy="315" r="8"/>
+          <circle cx="100" cy="325" r="8"/>
+          <circle cx="250" cy="190" r="13"/>
+        </g>
+        <path d="M205 205 Q250 120 295 205 Q250 260 205 205"
+        fill="none" stroke="#ffffff" stroke-width="4"/>
+      </svg>
+
+      <h3>AI-Generated Art Concept</h3>
+      <p>
+        Generative AI combines patterns learned from training
+        data to produce new images. Its output can look original,
+        but the system does not create through human lived experience.
+      </p>
+      <p class="art-caption">
+        Original conceptual illustration representing computational pattern generation.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="heading" style="margin-top:45px">
+    <h3 style="font-size:25px">Think about it.</h3>
+    <p>
+      If two artworks create the same emotional reaction,
+      does knowing one was created by AI change its value?
+      Is creativity about the result, or the experience behind it?
+    </p>
+  </div>
+</section>
+
+<!-- AI DEPENDENCY EXPERIMENT -->
+
+<section id="test">
+  <div class="heading">
+    <div class="eyebrow">06 · The Main Experiment</div>
+    <h2>How Dependent Are We on AI?</h2>
+    <p>
+      This is where you become part of the experiment.
+      Answer honestly based on how you approach everyday situations.
+      There are no right or wrong answers.
+    </p>
+  </div>
+
+  <div id="questions"></div>
+
+  <div style="text-align:center;margin:25px">
+    <button class="btn" onclick="calculate()">
+      Analyze My Responses
+    </button>
+    <button class="btn" onclick="resetTest()" style="margin-left:8px">
+      Start Again
+    </button>
+  </div>
+
+  <div id="result">
+    <div class="eyebrow">Your Experiment Results</div>
+    <h3 id="resultTitle"></h3>
+    <p id="resultText"></p>
+    <p id="resultScore" style="margin-top:15px;font-weight:bold"></p>
+    <p style="font-size:12px;margin-top:15px">
+      This is an educational reflection, not a validated measure
+      of psychological dependence.
+    </p>
+  </div>
+</section>
+
+<!-- SULEYMAN -->
+
+<section id="containment">
+  <div class="heading">
+    <div class="eyebrow">07 · The Coming Wave</div>
+    <h2>Can We Keep Technology Under Our Control?</h2>
+    <p>
+      In The Coming Wave, Mustafa Suleyman explores the
+      containment problem: how humans can maintain control
+      over increasingly powerful technologies as they spread
+      and become more accessible.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🌊</div>
+      <h3>Technology Spreads</h3>
+      <p>
+        New technologies can spread rapidly and become
+        part of everyday life, sometimes faster than society
+        can understand their consequences.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h3>Human Responsibility</h3>
+      <p>
+        As technology becomes more powerful, humans must
+        consider how it is developed, used, monitored,
+        and managed.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧭</div>
+      <h3>Maintaining Control</h3>
+      <p>
+        The challenge is to benefit from technological
+        progress while maintaining meaningful human
+        oversight and responsibility.
+      </p>
+    </div>
+  </div>
+
+  <div class="heading" style="margin-top:40px">
+    <h3 style="font-size:26px">From Individual Dependence to Societal Dependence</h3>
+    <p>
+      Kant asks whether individuals are becoming too
+      comfortable letting others guide their thinking.
+      Suleyman asks how society can maintain control over
+      technologies that are increasingly difficult to contain.
+      Together, their ideas raise a larger question:
+      are humans still directing technological progress,
+      or are we becoming increasingly shaped by it?
+    </p>
+  </div>
+</section>
+
+<!-- FUTURE -->
+
+<section id="future">
+  <div class="heading">
+    <div class="eyebrow">08 · Looking Ahead</div>
+    <h2>What Could We Be Giving Up?</h2>
+    <p>
+      AI can be an incredibly useful resource. However,
+      the way we use it may influence the skills we practice
+      and the responsibility we take for our own thinking.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Learning</h3>
+      <p>
+        Getting instant answers may save time, but learning
+        also involves questioning, practicing, and developing
+        our own understanding.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💭</div>
+      <h3>Independent Thinking</h3>
+      <p>
+        Constantly accepting recommendations without evaluating
+        them may reduce opportunities to practice personal judgment.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Creativity</h3>
+      <p>
+        AI can inspire new ideas, but relying on generated
+        solutions for every creative task may limit opportunities
+        to explore our own ideas.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧭</div>
+      <h3>Decision-Making</h3>
+      <p>
+        Recommendations can influence our choices.
+        Understanding why we make decisions is still important.
+      </p>
+    </div>
+  </div>
+
+  <div class="heading" style="margin-top:55px">
+    <h3 style="font-size:26px">The Future of Human Intelligence</h3>
+    <p>
+      AI is changing fields ranging from education to healthcare.
+      The future may depend less on competition between humans
+      and machines and more on how we choose to work alongside them.
+      The challenge is to embrace new possibilities without
+      overlooking the importance of human judgment and agency.
+    </p>
+  </div>
+</section>
+
+<!-- FINAL REFLECTION -->
+
+<section id="reflection" class="reflection">
+  <div class="eyebrow">09 · Final Reflection</div>
+
+  <h2>Are We Becoming Better Thinkers, or Better at Asking for Answers?</h2>
+
+  <p>
+    Artificial intelligence is not inherently harmful,
+    and relying on tools does not automatically mean losing
+    independence. The important question is whether we continue
+    to understand, question, and evaluate the information
+    we receive.
+  </p>
+
+  <p>
+    Take a moment to reflect on your own relationship with AI.
+  </p>
+
+  <textarea id="reflectionText"
+  placeholder="When do you find yourself relying on AI the most? Do you think it changes the way you approach problems?"></textarea>
+
+  <button class="btn" onclick="saveReflection()">
+    Copy My Reflection
+  </button>
+
+  <p id="savedMessage" style="margin-top:15px"></p>
+
+  <h3 style="font-size:23px;margin-top:35px">
+    Perhaps the real question is not how much AI can do for us,
+    but how much we still choose to do for ourselves.
+  </h3>
+</section>
+
+<!-- SOURCES -->
+
+<section id="sources">
+  <div class="heading">
+    <div class="eyebrow">10 · Research and References</div>
+    <h2>Behind the Questions</h2>
+    <p>
+      This project combines philosophical perspectives,
+      course readings, historical research, and studies
+      examining technology, cognition, and human agency.
+    </p>
+  </div>
+
+  <div class="sources">
+
+    <div class="source-item">
+      <h3>1. Immanuel Kant — Course Reading</h3>
+      <p>
+        Kant, I. (1784). An Answer to the Question:
+        What Is Enlightenment?
+      </p>
+      <p>
+        Used to explore intellectual independence and the
+        importance of using one's own understanding.
+      </p>
+      <p><em>Course reading.</em></p>
+    </div>
+
+    <div class="source-item">
+      <h3>2. Mustafa Suleyman — Course Reading</h3>
+      <p>
+        Suleyman, M., & Bhaskar, M. (2023).
+        The Coming Wave: Technology, Power, and the
+        Twenty-First Century's Greatest Dilemma.
+        Crown.
+      </p>
+      <p>
+        Used to discuss the containment problem and society's
+        challenge of maintaining control over powerful technologies.
+      </p>
+      <a href="https://www.penguinrandomhouse.com/books/722674/the-coming-wave-by-mustafa-suleyman-with-michael-bhaskar/9780593593967/"
+      target="_blank" rel="noopener">
+        Book information →
+      </a>
+    </div>
+
+    <div class="source-item">
+      <h3>3. AI and Dependency</h3>
+      <p>
+        MIT Sloan. "AI gravity" is pulling you toward dependency.
+        Here's how to push back.
+      </p>
+      <p>
+        Used to explore AI overreliance, cognitive outsourcing,
+        and ways to preserve independent thinking.
+      </p>
+      <a href="https://mitsloan.mit.edu/ideas-made-to-matter/ai-gravity-pulling-you-toward-dependency-heres-how-to-push-back"
+      target="_blank" rel="noopener">
+        Read the article →
+      </a>
+    </div>
+
+    <div class="source-item">
+      <h3>4. History of Artificial Intelligence</h3>
+      <p>
+        Encyclopaedia Britannica. History of artificial intelligence.
+      </p>
+      <p>
+        Used for historical background on the development
+        of artificial intelligence.
+      </p>
+      <a href="https://www.britannica.com/science/history-of-artificial-intelligence"
+      target="_blank" rel="noopener">
+        Explore the history →
+      </a>
+    </div>
+
+    <div class="source-item">
+      <h3>5. GPS and Spatial Memory</h3>
+      <p>
+        Dahmani, L., & Bohbot, V. D. (2020).
+        Habitual use of GPS negatively impacts spatial memory
+        during self-guided navigation.
+        Scientific Reports, 10, 6310.
+      </p>
+      <a href="https://doi.org/10.1038/s41598-020-62877-0"
+      target="_blank" rel="noopener">
+        Read the research →
+      </a>
+    </div>
+
+    <div class="source-item">
+      <h3>6. AI and Critical Thinking</h3>
+      <p>
+        Lee, H. P., et al. (2025). The Impact of Generative AI
+        on Critical Thinking: Self-Reported Reductions in
+        Cognitive Effort and Confidence Effects From a Survey
+        of Knowledge Workers. CHI 2025.
+      </p>
+      <a href="https://doi.org/10.1145/3706598.3713778"
+      target="_blank" rel="noopener">
+        Read the research →
+      </a>
+    </div>
+
+    <div class="source-item">
+      <h3>7. Human Agency and AI</h3>
+      <p>
+        UNESCO. (2023). Guidance for Generative AI in
+        Education and Research.
+      </p>
+      <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research"
+      target="_blank" rel="noopener">
+        Read the guidance →
+      </a>
+    </div>
+
+    <div class="source-item">
+      <h3>8. Responsible Artificial Intelligence</h3>
+      <p>
+        National Institute of Standards and Technology.
+        (2023). Artificial Intelligence Risk Management Framework.
+      </p>
+      <a href="https://www.nist.gov/itl/ai-risk-management-framework"
+      target="_blank" rel="noopener">
+        Explore the framework →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  THE HUMAN RELIANCE EXPERIMENT
+  <br>
+  Exploring human intelligence, technology, and dependence.
+  <br><br>
+  An interactive Human Artifact project.
+  <br>
+  Created with the assistance of AI.
+</footer>
+
+<!-- INTERACTIVE JAVASCRIPT -->
+
+<script>
+
+// GPS INTERACTION
+
+function gpsAnswer(button,level) {
+  const parent = button.parentElement;
+
+  parent.querySelectorAll('button').forEach(b =>
+    b.classList.remove('selected')
+  );
+
+  button.classList.add('selected');
+
+  const messages = [
+    "You feel comfortable navigating independently. GPS may serve as a convenience rather than a necessity.",
+    "You use technology as support, but may not always practice navigating independently.",
+    "GPS appears to play an important role in your navigation habits. Consider whether you actively pay attention to your surroundings while following its directions."
+  ];
+
+  const feedback = document.getElementById('gpsFeedback');
+  feedback.style.display = 'block';
+  feedback.textContent = messages[level];
+}
+
+
+// AI DEPENDENCY EXPERIMENT
+
+const questions = [
+{
+  q:"1. You receive a difficult homework question. What do you do first?",
+  a:[
+    ["Try solving it independently before seeking help.",0],
+    ["Try it briefly, then ask AI for an explanation.",1],
+    ["Ask AI to explain or solve it immediately.",2]
+  ]
+},
+{
+  q:"2. You need to write something creative. How do you begin?",
+  a:[
+    ["Develop my own ideas and write a first draft.",0],
+    ["Brainstorm with AI and develop my own version.",1],
+    ["Ask AI to generate most of the content.",2]
+  ]
+},
+{
+  q:"3. You are trying to understand an unfamiliar topic.",
+  a:[
+    ["Use books, class materials, and my own research.",0],
+    ["Combine independent research with AI explanations.",1],
+    ["Rely mostly on AI to explain the topic.",2]
+  ]
+},
+{
+  q:"4. AI provides an answer that sounds convincing. What happens next?",
+  a:[
+    ["Question it and verify the information.",0],
+    ["Usually accept it, but check important details.",1],
+    ["Usually trust it without checking.",2]
+  ]
+},
+{
+  q:"5. Imagine AI is temporarily unavailable. How would you approach a task you normally use it for?",
+  a:[
+    ["I would approach it independently.",0],
+    ["It would take longer, but I could complete it.",1],
+    ["I would struggle to know where to begin.",2]
+  ]
+},
+{
+  q:"6. When making an important decision, how much do you rely on AI?",
+  a:[
+    ["I make my own decision and use other information as support.",0],
+    ["I consider AI's recommendation alongside my own judgment.",1],
+    ["I often let AI guide what I decide.",2]
+  ]
+}
+];
+
+const answers = {};
+
+function buildQuestions() {
+  const container = document.getElementById("questions");
+
+  questions.forEach((question,index) => {
+    const box = document.createElement("div");
+    box.className = "question";
+
+    const title = document.createElement("h3");
+    title.textContent = question.q;
+    box.appendChild(title);
+
+    const description = document.createElement("p");
+    description.textContent =
+      "Choose the answer that best describes you.";
+    box.appendChild(description);
+
+    const options = document.createElement("div");
+    options.className = "options";
+
+    question.a.forEach((answer,answerIndex) => {
+      const button = document.createElement("button");
+      button.className = "option";
+      button.textContent = answer[0];
+
+      button.addEventListener("click", () => {
+        answers[index] = answer[1];
+
+        options.querySelectorAll("button").forEach(b =>
+          b.classList.remove("selected")
+        );
+
+        button.classList.add("selected");
+        document.getElementById("result").style.display = "none";
+      });
+
+      options.appendChild(button);
+    });
+
+    box.appendChild(options);
+    container.appendChild(box);
+  });
+}
+
+function calculate() {
+  if(Object.keys(answers).length !== questions.length) {
+    alert("Please answer all six questions before viewing your results.");
+    return;
+  }
+
+  const score = Object.values(answers).reduce((a,b) => a+b,0);
+
+  let title = "";
+  let message = "";
+
+  if(score <= 3) {
+    title = "The Independent Thinker";
+    message =
+      "Your answers suggest that you generally prefer approaching tasks independently. You may use AI as an additional resource, but you place importance on developing your own ideas and judgment.";
+  }
+  else if(score <= 8) {
+    title = "The Collaborative User";
+    message =
+      "Your answers suggest that you use AI as a support system while maintaining some independent problem-solving. You appear to balance convenience with your own thinking.";
+  }
+  else {
+    title = "High AI Reliance";
+    message =
+      "Your answers suggest that AI plays a significant role in how you approach everyday tasks. It may be worth reflecting on which skills you still want to practice independently and when you should question an AI-generated answer.";
+  }
+
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultText").textContent = message;
+
+  document.getElementById("resultScore").textContent =
+    "Your reflection score: " + score + " / 12";
+
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function resetTest() {
+  Object.keys(answers).forEach(key => delete answers[key]);
+
+  document.querySelectorAll("#questions .option").forEach(button =>
+    button.classList.remove("selected")
+  );
+
+  document.getElementById("result").style.display = "none";
+}
+
+
+// FINAL REFLECTION
+
+function saveReflection() {
+  const response = document.getElementById("reflectionText").value.trim();
+
+  if(!response) {
+    document.getElementById("savedMessage").textContent =
+      "Write a reflection before copying it.";
+    return;
+  }
+
+  function fallbackCopy(text) {
+    const field = document.createElement("textarea");
+    field.value = text;
+    document.body.appendChild(field);
+    field.select();
+
+    try {
+      document.execCommand("copy");
+      document.getElementById("savedMessage").textContent =
+        "Your reflection has been copied!";
+    } catch(error) {
+      document.getElementById("savedMessage").textContent =
+        "Please select and copy your reflection manually.";
+    }
+
+    field.remove();
+  }
+
+  if(navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(response).then(() => {
+      document.getElementById("savedMessage").textContent =
+        "Your reflection has been copied!";
+    }).catch(() => {
+      fallbackCopy(response);
+    });
+  } else {
+    fallbackCopy(response);
+  }
+}
+
+
+// BUILD THE EXPERIMENT
+
+buildQuestions();
+
+</script>
+
+</body>
+</html>
