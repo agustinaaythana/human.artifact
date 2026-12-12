@@ -457,6 +457,7 @@ footer {
     <a href="#history">History</a>
     <a href="#ai">Behind AI</a>
     <a href="#art">Creativity</a>
+    <a href="#psychology">Psychology</a>
     <a href="#test">Experiment</a>
     <a href="#containment">Suleyman</a>
     <a href="#future">Future</a>
@@ -531,32 +532,20 @@ footer {
     <div class="eyebrow">02 · A Philosophical Perspective</div>
     <h2>Dare to Think for Yourself</h2>
     <p>
-      In 1784, philosopher Immanuel Kant explored what it means
-      to think independently. His essay, An Answer to the
-      Question: What Is Enlightenment?, emphasizes the courage
-      to use one's own understanding instead of relying on
-      others to guide one's thinking.
+      In 1784, philosopher Immanuel Kant explored what it means to think
+      independently. In his essay, <em>An Answer to the Question: What Is
+      Enlightenment?</em>, he emphasized the courage to use our own understanding
+      instead of relying on others to guide our thinking.
     </p>
   </div>
 
   <div class="card" style="max-width:850px;margin:auto">
     <h3>What does this have to do with AI?</h3>
-    <p>
-      Kant's argument raises an interesting question in the
-      age of artificial intelligence: if we constantly turn
-      to AI for answers, explanations, and decisions, are we
-      still practicing our ability to think independently?
-    </p>
-    <p style="margin-top:15px">
-      Using AI does not automatically mean giving up
-      independent thought. However, accepting its answers
-      without questioning them creates a tension with
-      Kant's emphasis on intellectual independence.
-    </p>
-    <p style="margin-top:18px;color:#987bb6">
-      <strong>Connection:</strong> Technology should help us
-      expand our understanding, not become a replacement
-      for developing it ourselves.
+    <p style="margin:10px 0 22px">
+      AI can make answers easier to find, but Kant's idea reminds us not to
+      let technology do all our thinking. We can use AI for support while
+      still questioning its answers, forming our own ideas, and making our
+      own decisions.
     </p>
   </div>
 </section>
@@ -972,11 +961,120 @@ footer {
   </div>
 </section>
 
+<!-- PSYCHOLOGY OF AI DEPENDENCY -->
+
+<section id="psychology">
+  <div class="heading">
+    <div class="eyebrow">06 · The Psychology of AI</div>
+    <h2>What Happens to the Human Mind?</h2>
+    <p>
+      From a psychological perspective, AI is more than a tool that gives us
+      information. It can become part of our routines and influence how we
+      approach memory, learning, problem-solving, and decisions. The effects
+      depend on how we use it, not simply whether we use it.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Cognitive Offloading</h3>
+      <p>
+        Cognitive offloading happens when we use an outside tool to reduce the
+        mental effort involved in a task. AI can help organize information or
+        generate ideas, but relying on it for every step may mean we get fewer
+        chances to practice doing those tasks ourselves.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📖</div>
+      <h3>Memory and Learning</h3>
+      <p>
+        Reading an answer is not always the same as learning it. Learning often
+        involves actively recalling information, making connections, asking
+        questions, and explaining an idea in our own words. AI can support
+        those activities when we use it to practice rather than simply provide
+        the finished answer.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h3>Critical Thinking</h3>
+      <p>
+        An answer can sound confident and still be incomplete or incorrect.
+        Comparing sources, checking evidence, and asking why an answer makes
+        sense keeps us actively involved instead of accepting information
+        automatically.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔁</div>
+      <h3>Habits and Behavior</h3>
+      <p>
+        When a tool is quick and convenient, turning to it can become a habit.
+        Noticing when and why we reach for AI can help us decide whether it is
+        genuinely supporting a task or simply becoming our automatic first step.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h3>Confidence and Decisions</h3>
+      <p>
+        AI recommendations can influence how confident we feel about a choice.
+        They can offer another perspective, but the user still needs to weigh
+        the evidence, consider personal values, and take responsibility for
+        the decision.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌱</div>
+      <h3>Practice Matters</h3>
+      <p>
+        Using AI does not automatically weaken a skill. The important question
+        is whether we still make time to practice that skill. We can ask AI to
+        explain a concept, then close the chat and try to explain it ourselves.
+      </p>
+    </div>
+  </div>
+
+  <div class="gps-box" style="margin-top:35px">
+    <h3 style="font-size:26px;margin-bottom:10px">A Small Psychology Check-In</h3>
+    <p style="color:var(--muted);margin-bottom:20px">
+      Imagine you are studying a difficult topic and AI can give you an answer
+      immediately. What would you be most likely to do?
+    </p>
+
+    <div class="options" id="psychologyOptions">
+      <button class="option" onclick="psychologyAnswer(this,0)">
+        Try to explain it myself first
+      </button>
+      <button class="option" onclick="psychologyAnswer(this,1)">
+        Ask AI to explain it, then test what I learned
+      </button>
+      <button class="option" onclick="psychologyAnswer(this,2)">
+        Copy the answer and move on
+      </button>
+    </div>
+
+    <div id="psychologyFeedback" class="feedback" aria-live="polite"></div>
+
+    <p style="font-size:12px;color:#93879e;margin-top:18px">
+      This activity is for reflection, not a psychological test or diagnosis.
+    </p>
+  </div>
+
+</section>
+
 <!-- AI DEPENDENCY EXPERIMENT -->
 
 <section id="test">
   <div class="heading">
-    <div class="eyebrow">06 · The Main Experiment</div>
+    <div class="eyebrow">07 · The Main Experiment</div>
     <h2>How Dependent Are We on AI?</h2>
     <p>
       This is where you become part of the experiment.
@@ -1012,7 +1110,7 @@ footer {
 
 <section id="containment">
   <div class="heading">
-    <div class="eyebrow">07 · The Coming Wave</div>
+    <div class="eyebrow">08 · The Coming Wave</div>
     <h2>Can We Keep Technology Under Our Control?</h2>
     <p>
       In The Coming Wave, Mustafa Suleyman explores the
@@ -1072,7 +1170,7 @@ footer {
 
 <section id="future">
   <div class="heading">
-    <div class="eyebrow">08 · Looking Ahead</div>
+    <div class="eyebrow">09 · Looking Ahead</div>
     <h2>What Could We Be Giving Up?</h2>
     <p>
       AI can be an incredibly useful resource. However,
@@ -1136,7 +1234,7 @@ footer {
 <!-- FINAL REFLECTION -->
 
 <section id="reflection" class="reflection">
-  <div class="eyebrow">09 · Final Reflection</div>
+  <div class="eyebrow">10 · Final Reflection</div>
 
   <h2>Are We Becoming Better Thinkers, or Better at Asking for Answers?</h2>
 
@@ -1171,7 +1269,7 @@ footer {
 
 <section id="sources">
   <div class="heading">
-    <div class="eyebrow">10 · Research and References</div>
+    <div class="eyebrow">11 · Research and References</div>
     <h2>Behind the Questions</h2>
     <p>
       This project combines philosophical perspectives,
@@ -1312,6 +1410,29 @@ footer {
 <!-- INTERACTIVE JAVASCRIPT -->
 
 <script>
+
+// PSYCHOLOGY REFLECTION INTERACTION
+
+function psychologyAnswer(button,level) {
+  const parent = document.getElementById("psychologyOptions");
+
+  parent.querySelectorAll("button").forEach(b =>
+    b.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+
+  const messages = [
+    "Trying to explain the idea yourself first gives you a chance to retrieve what you already know and notice what you still need to learn. You can then use AI to clarify specific questions.",
+    "This approach uses AI as a learning partner. Testing yourself afterward helps you check whether you can explain and apply the information without relying on the generated response.",
+    "This may save time, but copying an answer without processing it can leave you with less opportunity to practice recall and understanding. Consider taking a moment to summarize the idea in your own words."
+  ];
+
+  const feedback = document.getElementById("psychologyFeedback");
+  feedback.style.display = "block";
+  feedback.textContent = messages[level];
+}
+
 
 // GPS INTERACTION
 
